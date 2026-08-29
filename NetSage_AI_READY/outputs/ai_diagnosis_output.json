@@ -1,0 +1,665 @@
+[
+  {
+    "case_id": "C001",
+    "diagnosis": {
+      "root_cause": "SW1 Gi0/1 was assigned to the wrong VLAN. The port was configured as an access port but was not assigned to VLAN 10, so traffic from the VLAN 10 PCs could not reach the router interface.",
+      "confidence": "high",
+      "evidence": [
+        "PC1 initially had 100% packet loss when pinging 192.168.10.1.",
+        "PC1 successfully communicated with PC2.",
+        "R1 GigabitEthernet0/0 was 192.168.10.1 and showed up/up.",
+        "The router-facing switch port was initially assigned to VLAN 1 while the PCs used VLAN 10."
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "VLAN access-port assignment",
+      "next_command": [
+        "show vlan brief"
+      ],
+      "fix_steps": [
+        "Assign the router-facing switch port to VLAN 10.",
+        "Verify the VLAN assignment.",
+        "Ping the default gateway again.",
+        "Verify connectivity after the fix."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C002",
+    "diagnosis": {
+      "root_cause": "Fa0/2 is assigned to the wrong VLAN; move it to VLAN 20.",
+      "confidence": "medium",
+      "evidence": [
+        "show vlan brief: Fa0/1 VLAN 20; Fa0/2 VLAN 10"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "VLAN",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C003",
+    "diagnosis": {
+      "root_cause": "VLAN 30 is not allowed on the trunk.",
+      "confidence": "medium",
+      "evidence": [
+        "show interfaces trunk: VLANs allowed: 1,10,20; show vlan brief: VLAN 30 exists"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "VLAN",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C004",
+    "diagnosis": {
+      "root_cause": "PC default gateway is in the wrong subnet.",
+      "confidence": "medium",
+      "evidence": [
+        "ipconfig: Default Gateway 192.168.20.1"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Gateway",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C005",
+    "diagnosis": {
+      "root_cause": "Gateway address does not match the router subinterface IP.",
+      "confidence": "medium",
+      "evidence": [
+        "ipconfig: 192.168.10.25/24 gateway 192.168.10.1; show ip interface brief: G0/0.10 192.168.20.1 up/up"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Gateway",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C006",
+    "diagnosis": {
+      "root_cause": "DHCP relay (ip helper-address) is missing on the VLAN 20 gateway.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip dhcp pool: VLAN20 pool active; show interfaces trunk: VLAN 20 allowed; show ip interface brief: R1 G0/0.20 up/up"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "DHCP",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C007",
+    "diagnosis": {
+      "root_cause": "PC port is placed in VLAN 10 but is receiving a VLAN 20 address due to incorrect VLAN/DHCP design; verify VLAN mapping and pools.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip dhcp binding: 192.168.20.10 0100...; show vlan brief: PC port VLAN 10"
+      ],
+      "osi_layer": "Layer 2/3",
+      "concept": "DHCP",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C008",
+    "diagnosis": {
+      "root_cause": "DHCP scope is exhausted.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip dhcp pool: Addresses excluded: 10; show ip dhcp binding: 192.168.30.2 through 192.168.30.250 used"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "DHCP",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C009",
+    "diagnosis": {
+      "root_cause": "Client DNS address is incorrect.",
+      "confidence": "medium",
+      "evidence": [
+        "ipconfig /all: DNS Server . . . 10.10.10.54; ping 10.10.10.53: Reply"
+      ],
+      "osi_layer": "Layer 7",
+      "concept": "DNS",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C010",
+    "diagnosis": {
+      "root_cause": "DNS zone/record for intranet.local is missing or incorrect.",
+      "confidence": "medium",
+      "evidence": [
+        "nslookup intranet.local: Server 10.10.10.53; Non-existent domain"
+      ],
+      "osi_layer": "Layer 7",
+      "concept": "DNS",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C011",
+    "diagnosis": {
+      "root_cause": "R1 is missing a route to 10.20.0.0/24.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip route: 10.20.0.0/24 not present; show ip interface brief: links up/up"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Routing",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C012",
+    "diagnosis": {
+      "root_cause": "Return route is missing on R3.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip route: 10.30.0.0/24 via 10.0.12.2; R3 show ip route: 10.10.0.0/24 not present"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Routing",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C013",
+    "diagnosis": {
+      "root_cause": "OSPF network statement does not match the actual 10.0.12.0/30 link.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip ospf neighbor: none; show ip interface brief: G0/1 10.0.12.1 up/up; show run: R1 network 10.0.21.0 0.0.0.3 area 0"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Routing",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C014",
+    "diagnosis": {
+      "root_cause": "LAN interface is not correctly participating in OSPF; verify interface state/network statement.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip ospf neighbor: FULL; show ip ospf database: no 192.168.20.0 LSA; show run: LAN interface passive/down"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Routing",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C015",
+    "diagnosis": {
+      "root_cause": "ACL explicitly denies the client subnet to the web server.",
+      "confidence": "medium",
+      "evidence": [
+        "show access-lists: 10 deny ip 192.168.10.0 0.0.0.255 host 10.20.20.10; show run interface G0/0: ip access-group 10 in"
+      ],
+      "osi_layer": "Layer 3/4",
+      "concept": "ACL",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C016",
+    "diagnosis": {
+      "root_cause": "ACL contains an unintended deny-all entry; replace/reorder rules and include required permits.",
+      "confidence": "medium",
+      "evidence": [
+        "show access-lists 110: 10 deny ip any any; show run interface G0/1: ip access-group 110 in"
+      ],
+      "osi_layer": "Layer 3/4",
+      "concept": "ACL",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C017",
+    "diagnosis": {
+      "root_cause": "ACL does not permit the second authorized admin subnet.",
+      "confidence": "medium",
+      "evidence": [
+        "show access-lists MGMT: permit tcp 192.168.99.0 0.0.0.255 any eq 22"
+      ],
+      "osi_layer": "Layer 4/7",
+      "concept": "ACL",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C018",
+    "diagnosis": {
+      "root_cause": "Outside NAT role is missing on the WAN interface.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip nat translations: none; show run: ip nat inside on G0/0; G0/1 has no ip nat outside"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "NAT",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C019",
+    "diagnosis": {
+      "root_cause": "Static NAT exists for one host, but PAT overload is not configured for the subnet.",
+      "confidence": "medium",
+      "evidence": [
+        "show run: ip nat inside source static 192.168.10.10 203.0.113.10; no overload statement"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "NAT",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C020",
+    "diagnosis": {
+      "root_cause": "Default route toward ISP is missing.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip nat translations: 192.168.10.20->203.0.113.20; show ip route: 0.0.0.0/0 not present"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "NAT",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C021",
+    "diagnosis": {
+      "root_cause": "AP switch port is in the wrong VLAN.",
+      "confidence": "medium",
+      "evidence": [
+        "show vlan brief: VLAN 40 exists; show interfaces Fa0/10 switchport: access VLAN 1"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "Wireless",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C022",
+    "diagnosis": {
+      "root_cause": "Guest isolation ACL is missing from the guest gateway.",
+      "confidence": "medium",
+      "evidence": [
+        "show vlan brief: Guest VLAN 50; show access-lists GUEST: permit ip 10.50.0.0 0.0.0.255 any; show run interface G0/0.50: ACL missing"
+      ],
+      "osi_layer": "Layer 3/4",
+      "concept": "Wireless",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C023",
+    "diagnosis": {
+      "root_cause": "VLAN 60 is missing from the AP uplink trunk allowed list.",
+      "confidence": "medium",
+      "evidence": [
+        "show interfaces trunk: VLAN 60 not allowed; show vlan brief: VLAN 60 exists"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "Wireless",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C024",
+    "diagnosis": {
+      "root_cause": "Interface is administratively shut down; enable it after confirming cabling.",
+      "confidence": "medium",
+      "evidence": [
+        "show interfaces status: Fa0/5 disabled"
+      ],
+      "osi_layer": "Layer 1/2",
+      "concept": "Interface",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C025",
+    "diagnosis": {
+      "root_cause": "Router interface is shut down.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip interface brief: G0/0 administratively down"
+      ],
+      "osi_layer": "Layer 1/2",
+      "concept": "Interface",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C026",
+    "diagnosis": {
+      "root_cause": "PC subnet mask is too small; it treats 192.168.10.130 as remote.",
+      "confidence": "medium",
+      "evidence": [
+        "PC: 192.168.10.20/25; Server: 192.168.10.130/24"
+      ],
+      "osi_layer": "Layer 3",
+      "concept": "Mask",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C027",
+    "diagnosis": {
+      "root_cause": "Duplicate IP address is configured on two hosts.",
+      "confidence": "medium",
+      "evidence": [
+        "show ip arp: 192.168.10.25 has MAC aa:aa:aa; switch mac table: same IP observed with changing MACs"
+      ],
+      "osi_layer": "Layer 2/3",
+      "concept": "Duplicate IP",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C028",
+    "diagnosis": {
+      "root_cause": "Uplink is configured as access instead of trunk.",
+      "confidence": "medium",
+      "evidence": [
+        "show interfaces Fa0/24 switchport: Operational Mode static access"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "Trunk",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C029",
+    "diagnosis": {
+      "root_cause": "Port-security violation shut down the port because a different MAC was detected.",
+      "confidence": "medium",
+      "evidence": [
+        "show port-security interface Fa0/7: Secure-shutdown; violation count 1"
+      ],
+      "osi_layer": "Layer 2",
+      "concept": "Port Security",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  },
+  {
+    "case_id": "C030",
+    "diagnosis": {
+      "root_cause": "ACL blocks UDP/53 from clients to the DNS server.",
+      "confidence": "medium",
+      "evidence": [
+        "show access-lists DNS-FILTER: deny udp 10.20.20.0 0.0.0.255 host 10.10.10.53 eq 53"
+      ],
+      "osi_layer": "Layer 4",
+      "concept": "ACL",
+      "next_command": [
+        "Review the relevant Cisco show commands for this case."
+      ],
+      "fix_steps": [
+        "Review the evidence.",
+        "Confirm the root cause.",
+        "Apply the fix only after human approval.",
+        "Verify connectivity."
+      ],
+      "human_review_required": true
+    }
+  }
+]

@@ -1,0 +1,9 @@
+case_id,ai_status,human_correction,reviewer_note
+C001,Edited,AI suggested routing; human identified trunk evidence,Trunk evidence was decisive.
+C011,Edited,AI suggested DHCP server issue; human identified missing helper,Interface configuration was decisive.
+C023,Rejected,AI suggested routing change; human rejected it,Guest-to-internal traffic must remain blocked.
+C027,Edited,AI suggested server IP change; human identified missing static NAT,NAT evidence was decisive.
+C030,Accepted,No correction,Evidence supports interface/link instability.
+C001,Router-facing switch port was assigned to the wrong VLAN.,Accepted,No correction required.,"Human reviewer confirmed the VLAN mismatch using Packet Tracer evidence. After assigning the router-facing port to VLAN 10, PC1 successfully pinged the gateway with 0% packet loss."
+C001,Router-facing switch port was assigned to the wrong VLAN.,Accepted,No correction required.,"Human reviewer confirmed the VLAN mismatch using Packet Tracer evidence. After assigning the router-facing port to VLAN 10, PC1 successfully pinged the gateway with 0% packet loss."
+C001,Router-facing switch port was assigned to the wrong VLAN.,Accepted,No correction required.,"Human reviewer confirmed the VLAN mismatch using Packet Tracer evidence. After assigning the router-facing port to VLAN 10, PC1 successfully pinged the gateway with 0% packet loss."
